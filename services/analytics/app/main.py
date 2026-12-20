@@ -56,7 +56,18 @@ def _db_diagnostics() -> None:
             log.info("dbdiag dns %s=%s", name, addrs)
         except OSError as e:
             log.info("dbdiag dns %s=none (%s)", name, e)
-    log.info("dbdiag default order (what libpq tries)=%s", [(socket.AddressFamily(a[0]).name, a[4][0]) for a in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)])
+    order = [(socket.AddressFamily(a[0]).name, a[4][0]) for a in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)]
+    log.info("dbdiag default order (psycopg tries each in turn)=%s", order)
+    import time
+    for fam, ip in dict.fromkeys(order):  # raw TCP reachability per address, 4 s timeout
+        t = time.perf_counter()
+        try:
+            socket.create_connection((ip, port), timeout=4).close()
+            log.info("dbdiag tcp family=%s ip=%s result=ok ms=%.0f", fam, ip, (time.perf_counter() - t) * 1000)
+        except OSError as e:
+            log.info("dbdiag tcp family=%s ip=%s result=fail ms=%.0f error=%s errno=%s", fam, ip, (time.perf_counter() - t) * 1000, type(e).__name__, e.errno)
+    # psycopg raises only the LAST failed attempt; per-attempt reasons are logged at DEBUG on "psycopg" (host/hostaddr only, no password).
+    logging.getLogger("psycopg").setLevel(logging.DEBUG)
 
 
 app = FastAPI(title="SupplySphere Analytics & MRP", version="1.0.0", lifespan=lifespan,

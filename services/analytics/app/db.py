@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from contextlib import contextmanager
 
@@ -42,7 +43,11 @@ def ping() -> bool:
     try:
         rows("SELECT 1 AS ok")
         return True
-    except Exception:  # noqa: BLE001 - readiness must never raise
+    except Exception as e:  # noqa: BLE001 - readiness must never raise
+        # TEMPORARY diagnostic: type + libpq message (contains host/IP, never the password) and the chained cause.
+        cause = e.__cause__ or e.__context__
+        logging.getLogger("analytics").warning("dbdiag ready_failed type=%s msg=%s cause_type=%s cause=%s",
+                                               type(e).__name__, str(e)[:500], type(cause).__name__ if cause else None, str(cause)[:500] if cause else None)
         return False
 
 
