@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/out
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__
+**/.pytest_cache
+**/test-results
+**/playwright-report
+.git
+docs
+apps/api/src/generated

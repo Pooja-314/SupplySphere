@@ -1,0 +1,17 @@
+title = "SupplySphere gitleaks config"
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic demo credentials and CI-only test secrets (documented, non-production)"
+paths = [
+  '''docs/.*''',
+  '''apps/api/test/.*''',
+  '''services/analytics/tests/.*''',
+  '''apps/web/test/.*''',
+  '''apps/web/e2e/.*''',
+  '''\.env\.example''',
+  '''\.env\.production\.example''',
+  '''package-lock\.json''',
+]
+regexes = ['''Demo@12345''', '''ci-only-[a-z-]+''', '''local-dev-secret-change-me-[0-9]+''', '''sandbox-supplier-key''']

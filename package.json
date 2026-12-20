@@ -1,0 +1,21 @@
+{
+  "name": "supplysphere",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "npm run lint -w apps/api && npm run lint -w apps/web",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "test": "npm test -w apps/api && npm test -w apps/web"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  },
+  "//": "overrides: patch transitive 'effect' used by the Prisma CLI (dev tooling) for GHSA advisory"
+}
