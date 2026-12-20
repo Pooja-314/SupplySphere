@@ -47,7 +47,7 @@ jobs:
           ./gitleaks git --redact --config .gitleaks.toml --report-format sarif --report-path gitleaks.sarif .
       - name: Upload Gitleaks SARIF
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: gitleaks-sarif, path: gitleaks.sarif, if-no-files-found: ignore }
 
   node-quality:
@@ -72,7 +72,7 @@ jobs:
       - name: Static export build
         run: npm run build -w apps/web
         env: { NEXT_TELEMETRY_DISABLED: "1" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: web-coverage, path: apps/web/coverage, if-no-files-found: error }
 
   api-integration:
@@ -107,7 +107,7 @@ jobs:
       - name: Seed is idempotent (second run is a no-op)
         working-directory: apps/api
         run: npx tsx prisma/seed.ts | tee seed.log && grep -q "already present" seed.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: api-coverage, path: apps/api/coverage, if-no-files-found: error }
 
   python:
@@ -140,7 +140,7 @@ jobs:
       - name: MRP benchmark (correctness + performance)
         run: python bench.py
         working-directory: services/analytics
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: python-coverage, path: services/analytics/coverage.xml, if-no-files-found: error }
 
   security:
@@ -214,6 +214,6 @@ jobs:
       - name: Run E2E (boots API, analytics and static web)
         run: npx playwright test
         working-directory: apps/web
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: playwright-report, path: apps/web/playwright-report, if-no-files-found: ignore }
