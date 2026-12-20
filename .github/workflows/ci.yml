@@ -162,16 +162,16 @@ jobs:
           JWT_ACCESS_SECRET=x DATABASE_URL=x SUPPLIER_WEBHOOK_SECRET=x CORS_ORIGINS=x ANALYTICS_DATABASE_URL=x docker compose -f docker-compose.prod.yml config -q
       - uses: docker/setup-buildx-action@v3
       - name: Build API image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with: { context: ., file: apps/api/Dockerfile, target: runtime, push: false, tags: "supplysphere-api:ci", cache-from: type=gha, cache-to: "type=gha,mode=max" }
       - name: Build migrate image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with: { context: ., file: apps/api/Dockerfile, target: migrate, push: false, tags: "supplysphere-migrate:ci", cache-from: type=gha }
       - name: Build analytics image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with: { context: services/analytics, push: false, tags: "supplysphere-analytics:ci" }
       - name: Build web image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with: { context: ., file: apps/web/Dockerfile, push: false, tags: "supplysphere-web:ci" }
 
   e2e:
