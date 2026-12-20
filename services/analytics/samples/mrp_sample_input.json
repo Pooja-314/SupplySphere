@@ -1,0 +1,288 @@
+{
+  "today": "2027-01-04",
+  "items": [
+    {
+      "id": "F0",
+      "sku": "FG-0",
+      "type": "FINISHED",
+      "lead_time_days": 2,
+      "safety_stock": 0.0,
+      "reorder_point": 0.0,
+      "on_hand": 0.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": 40.0,
+      "unit_cost": 0.0,
+      "supplier": null
+    },
+    {
+      "id": "F1",
+      "sku": "FG-1",
+      "type": "FINISHED",
+      "lead_time_days": 2,
+      "safety_stock": 0.0,
+      "reorder_point": 0.0,
+      "on_hand": 0.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": 40.0,
+      "unit_cost": 0.0,
+      "supplier": null
+    },
+    {
+      "id": "F2",
+      "sku": "FG-2",
+      "type": "FINISHED",
+      "lead_time_days": 2,
+      "safety_stock": 0.0,
+      "reorder_point": 0.0,
+      "on_hand": 0.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": 40.0,
+      "unit_cost": 0.0,
+      "supplier": null
+    },
+    {
+      "id": "S0",
+      "sku": "SUB-0",
+      "type": "COMPONENT",
+      "lead_time_days": 1,
+      "safety_stock": 0.0,
+      "reorder_point": 0.0,
+      "on_hand": 8.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": 200.0,
+      "unit_cost": 0.0,
+      "supplier": null
+    },
+    {
+      "id": "S1",
+      "sku": "SUB-1",
+      "type": "COMPONENT",
+      "lead_time_days": 1,
+      "safety_stock": 0.0,
+      "reorder_point": 0.0,
+      "on_hand": 36.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": 200.0,
+      "unit_cost": 0.0,
+      "supplier": null
+    },
+    {
+      "id": "R0",
+      "sku": "RM-0",
+      "type": "RAW",
+      "lead_time_days": 5,
+      "safety_stock": 50.0,
+      "reorder_point": 300.0,
+      "on_hand": 522.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": null,
+      "unit_cost": 59.84143313185947,
+      "supplier": null
+    },
+    {
+      "id": "R1",
+      "sku": "RM-1",
+      "type": "RAW",
+      "lead_time_days": 17,
+      "safety_stock": 50.0,
+      "reorder_point": 300.0,
+      "on_hand": 967.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": null,
+      "unit_cost": 326.1448933886587,
+      "supplier": null
+    },
+    {
+      "id": "R2",
+      "sku": "RM-2",
+      "type": "RAW",
+      "lead_time_days": 9,
+      "safety_stock": 50.0,
+      "reorder_point": 300.0,
+      "on_hand": 192.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": null,
+      "unit_cost": 244.44047160554962,
+      "supplier": null
+    },
+    {
+      "id": "R3",
+      "sku": "RM-3",
+      "type": "RAW",
+      "lead_time_days": 15,
+      "safety_stock": 50.0,
+      "reorder_point": 300.0,
+      "on_hand": 886.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": null,
+      "unit_cost": 304.1115601463449,
+      "supplier": null
+    },
+    {
+      "id": "R4",
+      "sku": "RM-4",
+      "type": "RAW",
+      "lead_time_days": 3,
+      "safety_stock": 50.0,
+      "reorder_point": 300.0,
+      "on_hand": 1425.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": null,
+      "unit_cost": 223.24820983334592,
+      "supplier": null
+    },
+    {
+      "id": "R5",
+      "sku": "RM-5",
+      "type": "RAW",
+      "lead_time_days": 10,
+      "safety_stock": 50.0,
+      "reorder_point": 300.0,
+      "on_hand": 1210.0,
+      "reserved": 0.0,
+      "min_lot": 0.0,
+      "capacity_per_day": null,
+      "unit_cost": 472.6900770814072,
+      "supplier": null
+    }
+  ],
+  "boms": {
+    "F0": [
+      {
+        "component_id": "S1",
+        "qty_per": 1.0
+      },
+      {
+        "component_id": "R0",
+        "qty_per": 4.0
+      },
+      {
+        "component_id": "R5",
+        "qty_per": 7.0
+      },
+      {
+        "component_id": "R4",
+        "qty_per": 1.0
+      },
+      {
+        "component_id": "R1",
+        "qty_per": 4.0
+      }
+    ],
+    "F1": [
+      {
+        "component_id": "S1",
+        "qty_per": 2.0
+      },
+      {
+        "component_id": "R4",
+        "qty_per": 4.0
+      },
+      {
+        "component_id": "R1",
+        "qty_per": 8.0
+      },
+      {
+        "component_id": "R2",
+        "qty_per": 5.0
+      },
+      {
+        "component_id": "R0",
+        "qty_per": 1.0
+      }
+    ],
+    "F2": [
+      {
+        "component_id": "S1",
+        "qty_per": 3.0
+      },
+      {
+        "component_id": "R5",
+        "qty_per": 5.0
+      },
+      {
+        "component_id": "R0",
+        "qty_per": 2.0
+      },
+      {
+        "component_id": "R1",
+        "qty_per": 6.0
+      },
+      {
+        "component_id": "R2",
+        "qty_per": 7.0
+      }
+    ],
+    "S0": [
+      {
+        "component_id": "R4",
+        "qty_per": 0.924
+      },
+      {
+        "component_id": "R1",
+        "qty_per": 2.923
+      },
+      {
+        "component_id": "R2",
+        "qty_per": 1.548
+      }
+    ],
+    "S1": [
+      {
+        "component_id": "R4",
+        "qty_per": 1.493
+      },
+      {
+        "component_id": "R3",
+        "qty_per": 2.257
+      },
+      {
+        "component_id": "R0",
+        "qty_per": 1.272
+      }
+    ]
+  },
+  "demands": [
+    {
+      "item_id": "F2",
+      "qty": 49.0,
+      "due": "2027-02-20",
+      "source": "order"
+    },
+    {
+      "item_id": "F2",
+      "qty": 184.0,
+      "due": "2027-04-01",
+      "source": "order"
+    },
+    {
+      "item_id": "F2",
+      "qty": 100.0,
+      "due": "2027-01-16",
+      "source": "order"
+    },
+    {
+      "item_id": "F1",
+      "qty": 174.0,
+      "due": "2027-03-11",
+      "source": "order"
+    },
+    {
+      "item_id": "F0",
+      "qty": 46.0,
+      "due": "2027-03-12",
+      "source": "order"
+    }
+  ],
+  "receipts": []
+}
