@@ -38,10 +38,17 @@ jobs:
         run: |
           if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env(\.production)?\.example$'; then echo "::error::.env file committed"; exit 1; fi
           if git grep -lE -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----' -- ':!*.md'; then echo "::error::private key committed"; exit 1; fi
-      - name: Gitleaks secret scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # gitleaks-action builds "<first-push-commit>^..<head>", which fails when the push includes the root commit.
+      # Scanning full history with the CLI is correct for every push and cheap at this repo size.
+      - name: Gitleaks secret scan (full history)
+        env: { GITLEAKS_VERSION: "8.30.1" }
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar xz gitleaks
+          ./gitleaks git --redact --config .gitleaks.toml --report-format sarif --report-path gitleaks.sarif .
+      - name: Upload Gitleaks SARIF
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gitleaks-sarif, path: gitleaks.sarif, if-no-files-found: ignore }
 
   node-quality:
     name: Lint, typecheck & frontend unit tests
