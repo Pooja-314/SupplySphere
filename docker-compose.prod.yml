@@ -1,0 +1,36 @@
+# Production-like configuration: external managed PostgreSQL (e.g. Neon), no Redis, no published DB port,
+# secrets from the environment (fails fast if unset). Usage:
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up --build -d
+name: supplysphere-prod
+services:
+  migrate:
+    build: { context: ., dockerfile: apps/api/Dockerfile, target: migrate }
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+      DIRECT_DATABASE_URL: ${DIRECT_DATABASE_URL:-}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
+    restart: "no"
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile, target: runtime }
+    restart: always
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+      DB_SSL: "true"
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
+      SUPPLIER_WEBHOOK_SECRET: ${SUPPLIER_WEBHOOK_SECRET:?set SUPPLIER_WEBHOOK_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS}
+      RUN_WORKER_INLINE: "true"
+    ports: ["4000:4000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    deploy: { resources: { limits: { memory: 512M } } }
+  analytics:
+    build: { context: services/analytics }
+    restart: always
+    environment:
+      DATABASE_URL: ${ANALYTICS_DATABASE_URL:?set ANALYTICS_DATABASE_URL}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS:?set CORS_ORIGINS}
+    ports: ["8000:8000"]
+    deploy: { resources: { limits: { memory: 512M } } }
