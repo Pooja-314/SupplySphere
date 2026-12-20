@@ -28,8 +28,35 @@ log = logging.getLogger("analytics")
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    _db_diagnostics()
     yield
     db.close()  # graceful shutdown: release pooled connections
+
+
+def _db_diagnostics() -> None:
+    """TEMPORARY: log DNS/connection target for DATABASE_URL without secrets. Remove after the Neon issue is resolved."""
+    import socket
+    from urllib.parse import parse_qs, urlsplit
+
+    import psycopg
+    import psycopg_pool
+
+    raw = os.environ.get("DATABASE_URL")
+    log.info("dbdiag driver=psycopg %s psycopg_pool %s path=app/db.py:pool() -> ConnectionPool(DATABASE_URL) set=%s", psycopg.__version__, psycopg_pool.__version__, bool(raw))
+    if not raw:
+        return
+    u = urlsplit(raw)
+    q = parse_qs(u.query)
+    host, port = u.hostname or "", u.port or 5432
+    log.info("dbdiag target host=%s port=%s db=%s user_set=%s password_set=%s sslmode=%s hostaddr_set=%s pooled=%s query_keys=%s",
+             host, port, u.path.lstrip("/"), bool(u.username), bool(u.password), q.get("sslmode", ["(default)"])[0], "hostaddr" in q, "-pooler" in host, sorted(q))
+    for name, fam in (("ipv4", socket.AF_INET), ("ipv6", socket.AF_INET6)):
+        try:
+            addrs = sorted({a[4][0] for a in socket.getaddrinfo(host, port, fam, socket.SOCK_STREAM)})
+            log.info("dbdiag dns %s=%s", name, addrs)
+        except OSError as e:
+            log.info("dbdiag dns %s=none (%s)", name, e)
+    log.info("dbdiag default order (what libpq tries)=%s", [(socket.AddressFamily(a[0]).name, a[4][0]) for a in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)])
 
 
 app = FastAPI(title="SupplySphere Analytics & MRP", version="1.0.0", lifespan=lifespan,
