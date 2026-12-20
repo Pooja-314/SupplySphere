@@ -1,0 +1,3 @@
+{'finished': 15, 'components': 5, 'raw': 25, 'orders': 50, 'runtimeMs': 2.1, 'recommendations': 386, 'conservationOk': True}
+{'finished': 100, 'components': 30, 'raw': 300, 'orders': 1000, 'runtimeMs': 43.0, 'recommendations': 8403, 'conservationOk': True}
+{'finished': 500, 'components': 100, 'raw': 1500, 'orders': 5000, 'runtimeMs': 224.9, 'recommendations': 42211, 'conservationOk': True}

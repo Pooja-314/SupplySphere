@@ -1,0 +1,32 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.8 /home/claude/supplysphere/apps/web
+      Coverage enabled with v8
+
+ ✓ test/components.test.tsx > format helpers > maps statuses to tones and humanizes
+ ✓ test/components.test.tsx > format helpers > builds query strings without empty values
+ ✓ test/components.test.tsx > ui primitives > Badge renders a humanized status
+ ✓ test/components.test.tsx > ui primitives > Input links label and announces errors
+ ✓ test/components.test.tsx > ui primitives > Modal closes on Escape
+ ✓ test/components.test.tsx > ui primitives > confirm dialog resolves true/false
+ ✓ test/components.test.tsx > tables > SimpleTable sorts client-side and shows empty state
+ ✓ test/components.test.tsx > tables > DataTable fetches paged data, shows loading then rows, and paginates
+ ✓ test/components.test.tsx > tables > DataTable shows an error state with retry
+ ✓ test/components.test.tsx > api client > refreshes the access token once on 401 and retries
+ ✓ test/components.test.tsx > api client > maps network failures to a friendly ApiError
+ ✓ test/login.test.tsx > login page > validates input before calling the API
+ ✓ test/login.test.tsx > login page > shows server errors and routes suppliers to their portal
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  17:56:34
+   Duration  3.24s (transform 158ms, setup 125ms, collect 1.09s, tests 491ms, environment 673ms, prepare 112ms)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 49.51% ( 256/517 )
+Branches     : 66.25% ( 106/160 )
+Functions    : 47.69% ( 31/65 )
+Lines        : 49.51% ( 256/517 )
+================================================================================

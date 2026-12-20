@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef6ff", color="#2563eb"]; edge [fontname="Helvetica", fontsize=9, color="#475569"];
+  user [label="Users\n(7 roles incl. Supplier portal)", shape=oval, fillcolor="#f1f5f9", color="#64748b"];
+  subgraph cluster_fe { label="Frontend — Next.js 16 static export"; style="rounded,dashed"; color="#94a3b8"; web [label="React 19 + TanStack Query\nRHF + Zod, Recharts, Tailwind\n24 pages"]; }
+  subgraph cluster_api { label="Core business API — Node.js / Express / TypeScript"; style="rounded,dashed"; color="#94a3b8";
+    api [label="REST /api/v1\nJWT + refresh rotation, RBAC,\nresource scopes, Zod validation,\nidempotency, rate limit, audit"];
+    svc [label="Domain services\nprocurement · inventory ledger · BOM\nwork-order engine · quality · dispatch\nincident simulation"];
+    worker [label="PG job worker\n(SKIP LOCKED, retries,\nfailed-job recovery)"];
+    sandbox [label="Sandbox adapters\nSupplier API · SandboxShip\nHMAC webhooks · CSV", fillcolor="#f5f3ff", color="#7c3aed"];
+  }
+  subgraph cluster_py { label="Planning & analytics — Python / FastAPI"; style="rounded,dashed"; color="#94a3b8"; py [label="MRP engine (pure)\nforecast · ROP · capacity\n10 analytics endpoints\npandas / NumPy, read-only"]; }
+  db [label="PostgreSQL 16\n(system of record)\nimmutable ledger trigger,\nCHECK constraints, job queue", shape=cylinder, fillcolor="#ecfdf5", color="#059669"];
+  redis [label="Redis (local only)\ndashboard cache", shape=cylinder, fillcolor="#fff7ed", color="#ea580c"];
+  user -> web [label="HTTPS"]; web -> api [label="Bearer JWT"]; web -> py [label="Bearer JWT\n(same token)"];
+  api -> svc; svc -> db [label="transactions\nrow locks"]; worker -> db; svc -> sandbox; api -> redis [style=dashed, label="optional"];
+  py -> db [label="read-only\ntransactions"];
+}

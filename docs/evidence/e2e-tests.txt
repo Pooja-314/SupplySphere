@@ -1,0 +1,12 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 e2e/journeys.spec.ts:11:1 › login validation and wrong password are reported (1.8s)
+  ✓  2 e2e/journeys.spec.ts:21:1 › executive dashboard shows live KPIs from seeded data (1.7s)
+  ✓  3 e2e/journeys.spec.ts:28:1 › supplier portal is restricted to the supplier's own purchase orders (911ms)
+  ✓  4 e2e/journeys.spec.ts:38:1 › planner creates a work order and reserves materials through the state machine (2.2s)
+  ✓  5 e2e/journeys.spec.ts:58:1 › incident: reproduce duplicate receipt, correct with reversal, verify resolution (2.1s)
+  ✓  6 e2e/journeys.spec.ts:74:1 › warehouse operator cannot see user management and is scoped to assigned warehouses (1.6s)
+  ✓  7 e2e/journeys.spec.ts:82:1 › MRP page renders explainable recommendations from the Python engine (1.4s)
+
+  7 passed (12.5s)

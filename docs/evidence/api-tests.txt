@@ -1,0 +1,103 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.8 /home/claude/supplysphere/apps/api
+      Coverage enabled with v8
+
+ ✓ test/procurement.test.ts > procurement > computes PO totals server-side and walks the lifecycle 513ms
+ ✓ test/procurement.test.ts > procurement > enforces approval limits and segregation of duties
+ ✓ test/procurement.test.ts > procurement > rejects invalid transitions and invalid input
+ ✓ test/procurement.test.ts > procurement > isolates supplier data: other suppliers' POs are invisible
+ ✓ test/procurement.test.ts > procurement > goods receipt: partial then complete, with ledger, batch and inspection
+ ✓ test/procurement.test.ts > procurement > rejects duplicate goods receipts (same delivery note) with no inventory effect
+ ✓ test/procurement.test.ts > procurement > replays an Idempotency-Key retry instead of re-executing
+ ✓ test/procurement.test.ts > procurement > warehouse operators cannot receive into unassigned warehouses
+ ✓ test/procurement.test.ts > procurement > cannot order from a suspended supplier
+ ✓ test/procurement.test.ts > procurement > converts a requisition into a draft PO
+ ✓ test/quality-dispatch.test.ts > quality management > failed inspection creates a hold; held batch cannot be dispatched 588ms
+ ✓ test/quality-dispatch.test.ts > quality management > pending (uninspected) batches are not dispatchable either
+ ✓ test/quality-dispatch.test.ts > quality management > only authorized users can release holds
+ ✓ test/quality-dispatch.test.ts > quality management > scrap writes off batch stock via the ledger
+ ✓ test/quality-dispatch.test.ts > quality management > validates inspection input and prevents double recording
+ ✓ test/quality-dispatch.test.ts > dispatch > plans, readies and ships a released batch; ship is idempotent
+ ✓ test/quality-dispatch.test.ts > dispatch > re-verifies quality at ship time (hold placed after planning blocks shipment)
+ ✓ test/quality-dispatch.test.ts > dispatch > carrier failure is reported safely and moves no stock
+ ✓ test/production.test.ts > BOM > explodes multi-level BOMs with unit conversion, scrap and cost roll-up 302ms
+ ✓ test/production.test.ts > BOM > prevents circular dependencies on activation
+ ✓ test/production.test.ts > BOM > flags quantity anomalies and unit mismatches
+ ✓ test/production.test.ts > work order engine > runs DRAFT → COMPLETED with atomic reservation, issue, output and final inspection
+ ✓ test/production.test.ts > work order engine > enforces transitions on the backend
+ ✓ test/production.test.ts > work order engine > hold/resume returns to the paused state and cancel releases reservations
+ ✓ test/production.test.ts > work order engine > prevents over-allocation when work orders compete for limited material (all-or-nothing)
+ ✓ test/production.test.ts > work order engine > reports capacity load per work center
+ ✓ test/integrations.test.ts > supplier ASN webhook > rejects bad signatures
+ ✓ test/integrations.test.ts > supplier ASN webhook > is idempotent on duplicate delivery and the job applies the ASN once
+ ✓ test/integrations.test.ts > supplier ASN webhook > unknown PO is recorded as a failed event without endless retries
+ ✓ test/integrations.test.ts > job queue reliability > retries with backoff, marks FAILED after max attempts, and supports controlled retry
+ ✓ test/integrations.test.ts > CSV import / export > reports invalid rows with reasons on dry run
+ ✓ test/integrations.test.ts > CSV import / export > imports valid rows and detects a duplicate file import
+ ✓ test/integrations.test.ts > CSV import / export > rejects a CSV without required columns
+ ✓ test/integrations.test.ts > CSV import / export > exports CSV
+ ✓ test/integrations.test.ts > sandbox supplier API + scanning > returns a quote through the HTTP adapter
+ ✓ test/integrations.test.ts > sandbox supplier API + scanning > retries transient supplier failures then fails safely with 502 728ms
+ ✓ test/integrations.test.ts > sandbox supplier API + scanning > resolves scanned codes
+ ✓ test/inventory.test.ts > inventory ledger > stock cannot become negative (approved adjustment beyond on-hand is rejected) 444ms
+ ✓ test/inventory.test.ts > inventory ledger > adjustments are maker-checker and post exactly one ledger entry
+ ✓ test/inventory.test.ts > inventory ledger > concurrent reservations cannot over-allocate
+ ✓ test/inventory.test.ts > inventory ledger > ledger rows are immutable at the database level
+ ✓ test/inventory.test.ts > inventory ledger > errors are corrected with a single compensating reversal
+ ✓ test/inventory.test.ts > inventory ledger > ledger stays consistent with balances (reconciliation)
+ ✓ test/inventory.test.ts > inventory ledger > transfers move stock atomically between warehouses
+ ✓ test/inventory.test.ts > inventory ledger > warehouse permissions are enforced for scoped operators
+ ✓ test/inventory.test.ts > inventory ledger > unit conversion endpoint
+ ✓ test/inventory.test.ts > inventory ledger > paginates, filters and sorts lists
+ ✓ test/unit.test.ts > unit conversions > converts direct, inverse and identity
+ ✓ test/unit.test.ts > unit conversions > rejects undefined conversions
+ ✓ test/unit.test.ts > BOM cycle detection > finds a cycle path
+ ✓ test/unit.test.ts > BOM cycle detection > accepts a DAG with shared components
+ ✓ test/unit.test.ts > work order state machine > only allows the documented forward path
+ ✓ test/unit.test.ts > finite-capacity resequencing > never exceeds daily capacity and honours priority
+ ✓ test/unit.test.ts > CSV > parses quotes, escaped quotes and CRLF
+ ✓ test/unit.test.ts > CSV > neutralises formula injection on export
+ ✓ test/unit.test.ts > integration helpers > verifies HMAC signatures in constant time
+ ✓ test/unit.test.ts > integration helpers > retries transient errors but not permanent ones
+ ✓ test/unit.test.ts > integration helpers > sandbox shipment is deterministic per dispatch (retry-safe)
+ ✓ test/unit.test.ts > authorization rules > enforces approval limits
+ ✓ test/unit.test.ts > authorization rules > permission matrix
+ ✓ test/api-contract.test.ts > OpenAPI contract > documents exactly the routes registered under /api/v1
+ ✓ test/api-contract.test.ts > OpenAPI contract > serves the spec and Swagger UI
+ ✓ test/api-contract.test.ts > OpenAPI contract > unknown routes return the standard error envelope
+ ✓ test/api-contract.test.ts > executive dashboard > returns KPIs computed from records (inventory value matches ledger-backed balances)
+ ✓ test/api-contract.test.ts > executive dashboard > is denied to supplier users
+ ✓ test/api-contract.test.ts > users & audit > admin manages users; changes are audited; self-demotion blocked
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > seed contains all six scenarios 310ms
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > STOCK_MISMATCH: reproduce → inspect → correct → verify
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > FAILED_WORK_ORDER: reproduce → inspect → correct → verify
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > INCORRECT_BOM: reproduce → inspect → correct → verify
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > SUPPLIER_DELAY: reproduce → inspect → correct → verify
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > DUPLICATE_GOODS_RECEIPT: reproduce → inspect → correct → verify
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > PRODUCTION_QUEUE_BACKLOG: reproduce → inspect → correct → verify
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > simulations never touch non-sandbox warehouses
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > only incident:manage may simulate or correct
+ ✓ test/incidents.test.ts > incident simulation (regression suite) > correcting a healthy incident is refused
+ ✓ test/auth.test.ts > authentication > logs in with valid credentials and returns permissions
+ ✓ test/auth.test.ts > authentication > rejects bad password with a generic error
+ ✓ test/auth.test.ts > authentication > validates input (422) and rejects malformed JSON (400)
+ ✓ test/auth.test.ts > authentication > returns 401 without/with invalid token
+ ✓ test/auth.test.ts > authentication > rotates refresh tokens and revokes the family on reuse
+ ✓ test/auth.test.ts > authentication > logout revokes the refresh token
+ ✓ test/auth.test.ts > authentication > returns 403 for missing permission and never leaks internals
+ ✓ test/auth.test.ts > authentication > health and readiness endpoints
+
+ Test Files  9 passed (9)
+      Tests  84 passed (84)
+   Start at  17:56:15
+   Duration  18.61s (transform 480ms, setup 11ms, collect 4.13s, tests 8.86s, environment 2ms, prepare 495ms)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 87.71% ( 1927/2197 )
+Branches     : 78.69% ( 661/840 )
+Functions    : 94.35% ( 117/124 )
+Lines        : 87.71% ( 1927/2197 )
+================================================================================

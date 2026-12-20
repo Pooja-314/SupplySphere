@@ -1,0 +1,8 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef6ff", color="#2563eb"]; edge [fontname="Helvetica", fontsize=9, color="#475569"];
+  DRAFT -> PLANNED [label="BOM active"]; PLANNED -> MATERIALS_RESERVED [label="atomic reserve\nall-or-nothing"]; MATERIALS_RESERVED -> RELEASED; RELEASED -> IN_PROGRESS [label="issue = ledger ISSUE"]; IN_PROGRESS -> COMPLETED [label="output batch\n+ FINAL inspection"];
+  {PLANNED MATERIALS_RESERVED RELEASED IN_PROGRESS} -> ON_HOLD [color="#d97706"]; ON_HOLD -> {PLANNED MATERIALS_RESERVED RELEASED IN_PROGRESS} [style=dashed, color="#d97706", label="resume to\npaused state"];
+  {PLANNED RELEASED IN_PROGRESS} -> FAILED [color="#dc2626"]; FAILED -> PLANNED [style=dashed, label="re-plan"];
+  {DRAFT PLANNED MATERIALS_RESERVED RELEASED ON_HOLD FAILED} -> CANCELLED [color="#64748b", label="releases\nreservations"];
+  COMPLETED [fillcolor="#ecfdf5", color="#059669"]; FAILED [fillcolor="#fef2f2", color="#dc2626"]; CANCELLED [fillcolor="#f1f5f9", color="#64748b"]; ON_HOLD [fillcolor="#fffbeb", color="#d97706"];
+}

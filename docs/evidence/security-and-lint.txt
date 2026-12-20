@@ -1,0 +1,15 @@
+# npm audit --omit=dev --audit-level=high
+found 0 vulnerabilities
+
+# pip-audit -r services/analytics/requirements.txt
+No known vulnerabilities found
+
+# lint + typecheck
+
+> @supplysphere/web@1.0.0 lint
+> eslint . --max-warnings=0
+
+> @supplysphere/web@1.0.0 typecheck
+> tsc --noEmit
+
+All checks passed!

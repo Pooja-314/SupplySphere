@@ -1,0 +1,12 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef6ff", color="#2563eb"]; edge [fontname="Helvetica", fontsize=9];
+  gh [label="GitHub\nActions CI (free minutes)\n+ deploy workflow", fillcolor="#f1f5f9", color="#334155"];
+  cf [label="Cloudflare Pages (Free)\nstatic export, CDN, HTTPS\n500 builds/month"];
+  r1 [label="Render Free Web Service\nsupplysphere-api (Docker)\nRUN_WORKER_INLINE=true\nsleeps after 15 min idle"];
+  r2 [label="Render Free Web Service\nsupplysphere-analytics (Docker)"];
+  neon [label="Neon Free PostgreSQL\n1 GB storage / 100 CU-h\npooled + direct endpoints\nsslmode=require, scale-to-zero", shape=cylinder, fillcolor="#ecfdf5", color="#059669"];
+  browser [label="Browser", shape=oval, fillcolor="#f1f5f9", color="#64748b"];
+  gh -> cf [label="wrangler pages deploy"]; gh -> r1 [label="deploy hook"]; gh -> r2 [label="deploy hook"]; gh -> neon [label="prisma migrate deploy\n(direct URL)"];
+  browser -> cf; browser -> r1 [label="CORS, HTTPS"]; browser -> r2;
+  r1 -> neon [label="TLS, pooled"]; r2 -> neon [label="TLS, read-only role"];
+}
