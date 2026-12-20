@@ -1,0 +1,15 @@
+name: Production incident
+description: Report an operational incident (see INCIDENT_RUNBOOK.md)
+labels: [incident]
+body:
+  - type: dropdown
+    id: severity
+    attributes: { label: Severity, options: [CRITICAL, HIGH, MEDIUM, LOW] }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes: { label: Category, options: [Stock mismatch, Failed work order, Incorrect BOM, Supplier delay, Duplicate receipt, Queue backlog, Other] }
+  - type: textarea
+    id: impact
+    attributes: { label: Impact and affected records }
+    validations: { required: true }

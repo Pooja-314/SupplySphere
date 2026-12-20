@@ -1,0 +1,12 @@
+name: Feature request
+description: Propose a new capability
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Business problem, description: Which role is affected and what outcome is needed? }
+    validations: { required: true }
+  - type: textarea
+    id: rules
+    attributes: { label: Business rules / acceptance criteria }
+    validations: { required: true }

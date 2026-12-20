@@ -1,0 +1,19 @@
+name: Bug report
+description: Something behaves incorrectly
+labels: [bug]
+body:
+  - type: dropdown
+    id: domain
+    attributes: { label: Domain, options: [Procurement, Goods receipt, Inventory, BOM/MRP, Production, Quality, Dispatch, Integrations, Auth, Analytics, Infrastructure] }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, description: Include role used and record numbers (PO/WO/batch) }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected vs actual }
+    validations: { required: true }
+  - type: input
+    id: requestid
+    attributes: { label: X-Request-Id from the error (if any) }
